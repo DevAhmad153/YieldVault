@@ -16,7 +16,6 @@
 [![coop-pwa](https://github.com/sworld007/YieldVault/actions/workflows/coop-pwa.yml/badge.svg)](https://github.com/sworld007/YieldVault/actions/workflows/coop-pwa.yml)
 [![warehouse-app](https://github.com/sworld007/YieldVault/actions/workflows/warehouse-app.yml/badge.svg)](https://github.com/sworld007/YieldVault/actions/workflows/warehouse-app.yml)
 [![site](https://github.com/sworld007/YieldVault/actions/workflows/site.yml/badge.svg)](https://github.com/sworld007/YieldVault/actions/workflows/site.yml)
-[![gh-pages](https://github.com/sworld007/YieldVault/actions/workflows/gh-pages.yml/badge.svg)](https://github.com/sworld007/YieldVault/actions/workflows/gh-pages.yml)
 [![contracts](https://github.com/sworld007/YieldVault-Contracts/actions/workflows/test.yml/badge.svg)](https://github.com/sworld007/YieldVault-Contracts/actions/workflows/test.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 
