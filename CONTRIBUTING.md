@@ -1,4 +1,4 @@
-# Contributing to HarvestLock
+# Contributing to YieldVault
 
 Thanks for looking at this. Read this file, then [`HANDOFF.md`](./HANDOFF.md) for current state, before opening a PR — both are short and will save you from redoing work someone already thought through.
 
@@ -7,7 +7,7 @@ New to the project or to Soroban? Follow the [first-PR walkthrough](./docs/first
 ## Before you write any code
 
 1. Read [`docs/PRD.md`](./docs/PRD.md) — at least the sections relevant to what you're touching. This project has an unusual amount of "why," including a full audit trail of things earlier versions got wrong. If your PR contradicts something the PRD deliberately decided, either you've found a real problem (say so in the PR, don't just override it) or you've missed context (the PRD will usually have it).
-2. Check [`HANDOFF.md`](./HANDOFF.md) and, if you're touching the contract, [`HarvestLock-Contracts/HANDOFF.md`](https://github.com/Agrisettle/HarvestLock-Contracts/blob/main/HANDOFF.md) for the current real state of what you're about to work on. Don't trust a README's "status" line over these — HANDOFF.md is maintained to be the accurate one.
+2. Check [`HANDOFF.md`](./HANDOFF.md) and, if you're touching the contract, [`YieldVault-Contracts/HANDOFF.md`](https://github.com/sworld007/YieldVault-Contracts/blob/main/HANDOFF.md) for the current real state of what you're about to work on. Don't trust a README's "status" line over these — HANDOFF.md is maintained to be the accurate one.
 3. Check [`TASKS.md`](./TASKS.md) and the relevant GitHub issue. TASKS.md is the shared project backlog; issues can also contain scoped work and acceptance criteria. Say what you're picking up before starting anything nontrivial, to avoid two people building the same thing.
 
 ## Local setup
@@ -25,7 +25,7 @@ Oxlint command for any changed frontend workspace. Install that workspace's
 dependencies with `npm ci` before committing frontend changes. It does not
 rewrite files or add another formatter dependency.
 
-**Contracts** (Rust, Soroban) — see [`HarvestLock-Contracts/README.md`](https://github.com/Agrisettle/HarvestLock-Contracts/blob/main/README.md). Short version: `cargo test` needs only Rust; `stellar contract build`/deploy needs the Stellar CLI.
+**Contracts** (Rust, Soroban) — see [`YieldVault-Contracts/README.md`](https://github.com/sworld007/YieldVault-Contracts/blob/main/README.md). Short version: `cargo test` needs only Rust; `stellar contract build`/deploy needs the Stellar CLI.
 
 **Site** (`site/`, React/Vite):
 ```bash
@@ -61,7 +61,7 @@ The release workflow reads Conventional Commit messages on `main` and opens or u
 
 ## CI
 
-Contract tests, and typecheck/lint/build/test for `site/`, `api/`, `coop-pwa/`, `buyer-app/`, and `warehouse-app/`, run automatically on every push and PR (path-scoped — touching one component doesn't trigger the others). Dependency Review also runs for every PR and checks newly introduced dependencies against the permissive SPDX license allowlist in `.github/dependency-review-config.yml`. A license outside that list needs maintainer review before the dependency is added; update the list only after that review. `api/`'s CI runs its network-free tests (`server.test.ts`/`reputation.test.ts`, against a real Postgres service container) but does *not* run its live-testnet test suite (`api/test/stellar.test.ts`) — that needs a funded key as a repo secret, a decision not yet made safely for a fork-triggerable workflow (see [issue #10](https://github.com/Agrisettle/HarvestLock/issues/10)); run it locally instead. A red check means something real broke — fix the cause, don't disable the check.
+Contract tests, and typecheck/lint/build/test for `site/`, `api/`, `coop-pwa/`, `buyer-app/`, and `warehouse-app/`, run automatically on every push and PR (path-scoped — touching one component doesn't trigger the others). Dependency Review also runs for every PR and checks newly introduced dependencies against the permissive SPDX license allowlist in `.github/dependency-review-config.yml`. A license outside that list needs maintainer review before the dependency is added; update the list only after that review. `api/`'s CI runs its network-free tests (`server.test.ts`/`reputation.test.ts`, against a real Postgres service container) but does *not* run its live-testnet test suite (`api/test/stellar.test.ts`) — that needs a funded key as a repo secret, a decision not yet made safely for a fork-triggerable workflow (see [issue #10](https://github.com/sworld007/YieldVault/issues/10)); run it locally instead. A red check means something real broke — fix the cause, don't disable the check.
 
 ## Security
 

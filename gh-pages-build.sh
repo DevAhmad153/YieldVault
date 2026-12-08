@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Interim GitHub Pages preview build -- same three-app assembly as
 # vercel-build.sh, but for a GitHub Pages *project* site (served from
-# https://<org>.github.io/HarvestLock/, one path segment deeper than
+# https://<org>.github.io/YieldVault/, one path segment deeper than
 # Vercel's domain root) rather than the real Vercel deployment. No API
 # is deployed alongside this -- GitHub Pages only serves static files,
 # it can't host the Fastify/Postgres service at all (see README.md's
@@ -11,7 +11,7 @@
 # exists purely so the UI itself is browsable from the repo before the
 # real Vercel + Render(/Neon) deployment lands; not a substitute for it.
 # GITHUB_PAGES=true (set by the workflow that calls this, not here)
-# is what flips each app's vite.config.ts to the /HarvestLock/<app>/
+# is what flips each app's vite.config.ts to the /YieldVault/<app>/
 # base path instead of Vercel's /<app>/ or local dev's /.
 set -euo pipefail
 
@@ -44,9 +44,9 @@ cp -r warehouse-app/dist gh-pages-dist/warehouse
 # else is in-page anchors or a data-URI favicon, no other absolute
 # paths exist to catch).
 sed \
-  -e 's|href="/buyer/"|href="/HarvestLock/buyer/"|' \
-  -e 's|href="/coop/"|href="/HarvestLock/coop/"|' \
-  -e 's|href="/warehouse/"|href="/HarvestLock/warehouse/"|' \
+  -e 's|href="/buyer/"|href="/YieldVault/buyer/"|' \
+  -e 's|href="/coop/"|href="/YieldVault/coop/"|' \
+  -e 's|href="/warehouse/"|href="/YieldVault/warehouse/"|' \
   landing/index.html > gh-pages-dist/index.html
 
 # GitHub Pages' default Jekyll processing would otherwise ignore/mangle
@@ -57,10 +57,10 @@ sed \
 # mechanism here ever changes.
 # Same reasoning as vercel-build.sh's copy of this file: robots.txt is
 # only honored from the site root, and warehouse-app's own output sits
-# one level down at /HarvestLock/warehouse/. Worth noting honestly:
+# one level down at /YieldVault/warehouse/. Worth noting honestly:
 # GitHub Pages is served from github.io's root domain, and crawlers only
 # read robots.txt at a host's root -- so this file at
-# /HarvestLock/robots.txt is served and verifiable, but only a real
+# /YieldVault/robots.txt is served and verifiable, but only a real
 # custom-domain deployment (Vercel) is where it will actually be obeyed.
 cp warehouse-app/public/robots.txt gh-pages-dist/robots.txt
 

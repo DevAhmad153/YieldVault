@@ -1,6 +1,6 @@
 # Contract glossary — every `Status` and `Error`, in plain English
 
-For a non-engineer reviewer: what each value coming out of the HarvestLock
+For a non-engineer reviewer: what each value coming out of the YieldVault
 escrow contract means, without needing to read Rust. Two enums are covered —
 `Status` (the commitment's current state) and `Error` (why a rejected action
 was rejected).
@@ -13,7 +13,7 @@ the error table to see what it means. Status changes are also emitted as
 on-chain events; errors never change state.
 
 **Checked against the code, not from memory:** the enums in
-[`HarvestLock-Contracts`](https://github.com/Agrisettle/HarvestLock-Contracts)'s
+[`YieldVault-Contracts`](https://github.com/sworld007/YieldVault-Contracts)'s
 `contracts/escrow/src/lib.rs` (main, checked 18 Oct 2026 —
 `Status` at line 164, `Error` at line 192). When the contract adds a
 variant it is **appended**, never renumbered (a CI guard enforces the

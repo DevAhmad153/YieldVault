@@ -14,18 +14,18 @@ The results below are **not** a measurement of Soroban simulation, signature ver
 Start a throwaway local Postgres instance and run migrations:
 
 ```sh
-docker run --rm --name harvestlock-load-postgres \
-  -e POSTGRES_PASSWORD=harvestlock -e POSTGRES_DB=harvestlock \
+docker run --rm --name yieldvault-load-postgres \
+  -e POSTGRES_PASSWORD=yieldvault -e POSTGRES_DB=yieldvault \
   -p 5432:5432 -d postgres:16-alpine
 cd api
 npm ci
-DATABASE_URL=postgres://postgres:harvestlock@127.0.0.1:5432/harvestlock npm run migrate
+DATABASE_URL=postgres://postgres:yieldvault@127.0.0.1:5432/yieldvault npm run migrate
 ```
 
 Start the API in test mode for the database profile:
 
 ```sh
-NODE_ENV=test DATABASE_URL=postgres://postgres:harvestlock@127.0.0.1:5432/harvestlock \
+NODE_ENV=test DATABASE_URL=postgres://postgres:yieldvault@127.0.0.1:5432/yieldvault \
   STELLAR_RPC_URL=https://soroban-testnet.stellar.org npm run dev
 ```
 

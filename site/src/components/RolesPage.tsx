@@ -19,12 +19,12 @@ export function RolesPage() {
       <section className="roles-hero">
         <div className="wrap">
           <a href="/" className="roles-back">
-            ← HarvestLock
+            ← YieldVault
           </a>
           <span className="eyebrow">Before you commit</span>
           <h1>Roles &amp; responsibilities</h1>
           <p className="lede">
-            What a buyer and a cooperative each owe one another on HarvestLock, what counts as
+            What a buyer and a cooperative each owe one another on YieldVault, what counts as
             failing to deliver on that, and what happens next. Read this before locking a
             commitment — not after.
           </p>
@@ -164,7 +164,7 @@ export function RolesPage() {
           <p>
             Every commitment sets its own window lengths at creation — a buyer or cooperative
             agreeing to a commitment should check the actual values on that specific commitment,
-            not assume the defaults below. These are simply the values HarvestLock suggests when
+            not assume the defaults below. These are simply the values YieldVault suggests when
             a commitment is created:
           </p>
           <table className="roles-windows-table">
@@ -216,7 +216,7 @@ export function RolesPage() {
       <section className="roles-section">
         <div className="wrap">
           <p>
-            This page explains how the HarvestLock product actually behaves — the rules its
+            This page explains how the YieldVault product actually behaves — the rules its
             smart contract and platform enforce — so no one commits without knowing them
             upfront. It is not a substitute for a binding legal agreement between the parties to
             a commitment, which does not yet exist as a separate document.

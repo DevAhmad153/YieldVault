@@ -1,4 +1,4 @@
-# HarvestLock — Prospectus
+# YieldVault — Prospectus
 
 *A concise, stakeholder-facing summary of where this project stands and where it's headed. For the full engineering detail, see [`../HANDOFF.md`](../HANDOFF.md), [`../ROADMAP.md`](../ROADMAP.md), and [`../docs/PRD.md`](./PRD.md) — this document exists so someone evaluating the project doesn't have to read all three first.*
 
@@ -6,11 +6,11 @@
 
 A Nigerian agricultural cooperative needs capital before harvest — to buy inputs, pay labor, get the crop in the ground. A buyer wants supply assurance — a guaranteed volume at a known price, without the risk of the cooperative side-selling to a higher bidder at harvest time. Today, closing that gap between them runs entirely on trust: an informal forward agreement with no enforcement mechanism beyond reputation and relationships.
 
-HarvestLock replaces that trust requirement with a programmable escrow contract on Stellar — not a bank, not a broker, not a custodian of anyone's funds. The buyer's deposit locks into a Soroban smart contract. It releases in tranches as the season progresses, and the final payout only happens once an independent, existing warehouse operator — not either party — confirms the grain actually arrived, at the quantity and grade both sides agreed to before planting.
+YieldVault replaces that trust requirement with a programmable escrow contract on Stellar — not a bank, not a broker, not a custodian of anyone's funds. The buyer's deposit locks into a Soroban smart contract. It releases in tranches as the season progresses, and the final payout only happens once an independent, existing warehouse operator — not either party — confirms the grain actually arrived, at the quantity and grade both sides agreed to before planting.
 
 ## Why Stellar
 
-Two things this problem needs that a generic smart-contract platform doesn't automatically give you: cheap enough transactions that a forward-commitment-sized deal (not a DeFi-scale trade) still makes economic sense, and an existing anchor/on-ramp ecosystem that already does KYB and fiat rails in the markets this needs to work in. Stellar's Soroban gives the programmability; the wider Stellar ecosystem gives the distribution and compliance rails a two-person team can't build from scratch. This isn't a "we picked a chain and built a story around it" project — the architecture is built around Soroban's actual constraints (see `HarvestLock-Contracts/HANDOFF.md`'s design-decisions section for the specific tradeoffs made, e.g. why advance claims are built as contract-native state instead of classic `ClaimableBalanceEntry`).
+Two things this problem needs that a generic smart-contract platform doesn't automatically give you: cheap enough transactions that a forward-commitment-sized deal (not a DeFi-scale trade) still makes economic sense, and an existing anchor/on-ramp ecosystem that already does KYB and fiat rails in the markets this needs to work in. Stellar's Soroban gives the programmability; the wider Stellar ecosystem gives the distribution and compliance rails a two-person team can't build from scratch. This isn't a "we picked a chain and built a story around it" project — the architecture is built around Soroban's actual constraints (see `YieldVault-Contracts/HANDOFF.md`'s design-decisions section for the specific tradeoffs made, e.g. why advance claims are built as contract-native state instead of classic `ClaimableBalanceEntry`).
 
 ## What's actually built — verified, not claimed
 
@@ -37,5 +37,5 @@ The roadmap (`../ROADMAP.md`) is organized as five phases — Validation, Testne
 ## Why this is a credible open-source project to contribute to, not just a solo build
 
 - Public, Apache-2.0 licensed, active — commits land multiple times a week, not a repo that went quiet after an initial push.
-- 13 open issues across both repos (11 on `HarvestLock`, 2 on `HarvestLock-Contracts`), each grounded in a real, verified gap (checked against the actual code before being filed, not invented to look active) — spanning "good first issue" scope (accessibility, manual QA) through substantial design questions (identity model, KYB, security review of a specific contract decision).
+- 13 open issues across both repos (11 on `YieldVault`, 2 on `YieldVault-Contracts`), each grounded in a real, verified gap (checked against the actual code before being filed, not invented to look active) — spanning "good first issue" scope (accessibility, manual QA) through substantial design questions (identity model, KYB, security review of a specific contract decision).
 - Documentation that treats "what's not built" as seriously as "what is" — `HANDOFF.md` in each repo is the maintained source of truth, updated in the same change as the code it describes, not a stale artifact from project kickoff.

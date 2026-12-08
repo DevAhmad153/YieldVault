@@ -107,7 +107,7 @@ export default function App() {
   return (
     <>
       <header className="app-header">
-        <h1>HarvestLock — Warehouse Operator</h1>
+        <h1>YieldVault — Warehouse Operator</h1>
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <span className="tag">attestations · testnet</span>
           {walletAddress ? (

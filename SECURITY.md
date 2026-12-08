@@ -1,6 +1,6 @@
 # Security Policy
 
-HarvestLock is pre-pilot software: no real funds, no real cooperative or
+YieldVault is pre-pilot software: no real funds, no real cooperative or
 buyer has used it yet (see the Status section in [`README.md`](./README.md)).
 That doesn't lower the bar for how a vulnerability report gets handled —
 if anything it's the best time to find and fix one, before there's
@@ -27,12 +27,12 @@ once the report's been read.
 **Please don't open a public GitHub issue for a suspected vulnerability**
 until it's been triaged privately first — this applies across all three
 repos under [Agrisettle](https://github.com/Agrisettle): this one,
-[`HarvestLock-Contracts`](https://github.com/Agrisettle/HarvestLock-Contracts),
+[`YieldVault-Contracts`](https://github.com/sworld007/YieldVault-Contracts),
 and any others added later.
 
 ## Scope
 
-Everything in this repo and in `HarvestLock-Contracts` is in scope:
+Everything in this repo and in `YieldVault-Contracts` is in scope:
 the Soroban escrow contract, the API (`api/`), both frontends
 (`coop-pwa`, `buyer-app`), and the public site (`site/`). The contract
 is where a real bug has the highest consequence — it moves real
@@ -43,7 +43,7 @@ the highest priority to report.
 Out of scope: findings that require a compromised private key already
 in an attacker's possession (this project assumes keys stay private —
 see `docs/PRD.md` §4.6 on key management), and issues in third-party
-dependencies that don't have a HarvestLock-specific exploit path (report
+dependencies that don't have a YieldVault-specific exploit path (report
 those upstream instead).
 
 ## Supported versions

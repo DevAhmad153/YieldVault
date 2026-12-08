@@ -19,7 +19,7 @@
  * first thing in this app that uses IndexedDB at all.
  */
 
-const DB_NAME = "harvestlock-coop-offline-queue";
+const DB_NAME = "yieldvault-coop-offline-queue";
 const DB_VERSION = 1;
 const STORE_NAME = "pending-claims";
 

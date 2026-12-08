@@ -1,4 +1,4 @@
-# HarvestLock end-to-end tests
+# YieldVault end-to-end tests
 
 Real browser, real API, real Stellar testnet. Three Playwright smoke tests,
 one per frontend, each walking the app's defining user journey end to end:

@@ -182,7 +182,7 @@ export default function App() {
   return (
     <>
       <header className="app-header">
-        <h1>HarvestLock — Buyer Dashboard</h1>
+        <h1>YieldVault — Buyer Dashboard</h1>
         <div className="header-actions">
           <span className="tag">read-only reads · testnet</span>
           {walletAddress ? (

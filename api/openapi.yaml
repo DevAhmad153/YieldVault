@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: HarvestLock API
+  title: YieldVault API
   version: 0.1.0
   description: >-
     HTTP API for building unsigned Soroban transactions, submitting wallet-signed
