@@ -109,7 +109,7 @@ the history.
 
 ## Next decision, not made here
 
-Whether HarvestLock ships cooperative-wallet recovery as this classic
+Whether YieldVault ships cooperative-wallet recovery as this classic
 multisig mechanism, as the Soroban account-abstraction contract PRD §4.6
 originally specified, or defers the choice until a real pilot cooperative
 surfaces an actual preference, is a product decision for a future

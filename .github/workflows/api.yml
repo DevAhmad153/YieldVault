@@ -26,7 +26,7 @@ permissions:
 # pull_request (including from forks) is a security-surface decision
 # that hasn't been made yet — not an oversight; see
 # api/README.md/api/HANDOFF.md and
-# https://github.com/Agrisettle/HarvestLock/issues/10.
+# https://github.com/sworld007/YieldVault/issues/10.
 #
 # What DOES run here now: server.test.ts and reputation.test.ts, the two
 # test files that need a real Postgres (the same service container the
@@ -48,8 +48,8 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_PASSWORD: harvestlock
-          POSTGRES_DB: harvestlock
+          POSTGRES_PASSWORD: yieldvault
+          POSTGRES_DB: yieldvault
         ports:
           - 5432:5432
         options: >-
@@ -58,7 +58,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     env:
-      DATABASE_URL: postgres://postgres:harvestlock@localhost:5432/harvestlock
+      DATABASE_URL: postgres://postgres:yieldvault@localhost:5432/yieldvault
       # Real, public testnet values -- not secrets. rpc.ts throws at
       # *module load* if STELLAR_RPC_URL is unset (fails the process at
       # boot, not per-request -- see its own doc comment), so server.ts

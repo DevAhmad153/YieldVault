@@ -4,7 +4,7 @@ import { pool } from "./pool.js";
 /**
  * Off-chain half of the PRD §4.8/§16.1 allocation ledger — see migration
  * 005_allocation_members.sql for the schema and the NDPA-erasability
- * reasoning. The contract (HarvestLock-Contracts) only ever sees
+ * reasoning. The contract (YieldVault-Contracts) only ever sees
  * `member_hash`/`share_bps`; this module is the only place a phone
  * number and the salt that hashed it ever meet.
  */

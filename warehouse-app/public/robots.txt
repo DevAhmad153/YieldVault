@@ -1,4 +1,4 @@
-# HarvestLock warehouse-app — internal operational tool, not public
+# YieldVault warehouse-app — internal operational tool, not public
 # marketing content. Only site/ is meant to be publicly indexed, so
 # nothing on this app's surface should appear in search results.
 #

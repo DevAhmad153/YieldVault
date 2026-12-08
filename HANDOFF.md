@@ -1,8 +1,8 @@
-# Handoff — HarvestLock (project-wide)
+# Handoff — YieldVault (project-wide)
 
 **Read this before anything else if you're new here** — human or AI agent. It exists so anyone can pick up exactly where this stopped, without re-deriving decisions someone already made. Update it whenever you finish a work session — a stale HANDOFF.md actively misleads the next person, which is worse than no HANDOFF.md at all.
 
-This file covers the whole project. The Soroban contract has its own, more detailed handoff at [`HarvestLock-Contracts/HANDOFF.md`](https://github.com/Agrisettle/HarvestLock-Contracts/blob/main/HANDOFF.md) — read that one too if you're touching the contract specifically; this file won't duplicate its level of detail.
+This file covers the whole project. The Soroban contract has its own, more detailed handoff at [`YieldVault-Contracts/HANDOFF.md`](https://github.com/sworld007/YieldVault-Contracts/blob/main/HANDOFF.md) — read that one too if you're touching the contract specifically; this file won't duplicate its level of detail.
 
 ---
 
@@ -17,7 +17,7 @@ This file covers the whole project. The Soroban contract has its own, more detai
 
 | Component | State | Notes |
 |---|---|---|
-| `HarvestLock-Contracts` (separate repo) | **Real, tested, testnet-verified.** Happy-path state machine + claimable-balance-with-expiry + mutual cancellation + buyer-position assignability, 34/34 tests passing. | See its own HANDOFF.md for exactly what's built vs. deliberately deferred (allocation ledger, dispute/default paths, real attestation-driven settlement). |
+| `YieldVault-Contracts` (separate repo) | **Real, tested, testnet-verified.** Happy-path state machine + claimable-balance-with-expiry + mutual cancellation + buyer-position assignability, 34/34 tests passing. | See its own HANDOFF.md for exactly what's built vs. deliberately deferred (allocation ledger, dispute/default paths, real attestation-driven settlement). |
 | `site/` | **Real, built, deployed-ready.** Public marketing/credibility site. | Not a logged-in product surface — see `site/README.md`. |
 | `api/` | **Real, tested, testnet-verified for the core lifecycle, including mutual cancellation and buyer-position assignability.** Fastify server; deploy, initialize, reassign_buyer, and every no-arg lifecycle method (lock, claim/reclaim, checkpoint, confirm, settle, cancel) all build/submit end to end against live testnet, HTTP-tested, not just unit-tested. `cancel`/`reassign_buyer` needed genuinely different multi-party signing mechanisms (two and three parties) — see `api/HANDOFF.md`. | Build-unsigned/client-signs/submit architecture — see `api/README.md`. Postgres mirrors chain state (`commitments` table); allocation ledger and identity map (PRD §16.1) not started. |
 | `coop-pwa/` | **Dashboard + its first write action (claim-advance), real and tested.** Commitment status + tranche claim windows, live from chain, plus a Freighter-signed claim flow for the connected cooperative wallet. | React/Vite. Freighter is a testnet/MVP stand-in, not the real phone-auth model (PRD §4.6). No real Freighter extension available in this environment — signing itself isn't manually QA'd, only the logic around it. Offline-tolerant queue still deferred — see `coop-pwa/README.md`. Do not build a logged-in app experience for individual farmers — PRD §13 (P3) and §16.1 rule that out; farmers get SMS only. |

@@ -57,21 +57,21 @@ export function Status() {
         <Reveal as="div" delay={140} className="status-links">
           <a
             className="status-link"
-            href="https://github.com/Agrisettle/HarvestLock"
+            href="https://github.com/sworld007/YieldVault"
             target="_blank"
             rel="noreferrer"
           >
             <span className="status-link-label">Repository</span>
-            <span className="mono status-link-value">Agrisettle/HarvestLock</span>
+            <span className="mono status-link-value">sworld007/YieldVault</span>
           </a>
           <a
             className="status-link"
-            href="https://github.com/Agrisettle/HarvestLock-Contracts"
+            href="https://github.com/sworld007/YieldVault-Contracts"
             target="_blank"
             rel="noreferrer"
           >
             <span className="status-link-label">Contract source</span>
-            <span className="mono status-link-value">agrisettle/HarvestLock-Contracts</span>
+            <span className="mono status-link-value">sworld007/YieldVault-Contracts</span>
           </a>
           <a
             className="status-link"

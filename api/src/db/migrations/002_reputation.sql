@@ -1,5 +1,5 @@
 -- Off-chain reputation/strikes tracking, per this session's default/
--- forfeiture product decisions (see TASKS.md, HarvestLock-Contracts'
+-- forfeiture product decisions (see TASKS.md, YieldVault-Contracts'
 -- HANDOFF.md, and site/roles.html): a buyer default is an immediate,
 -- permanent bar on first occurrence; a cooperative forfeiture is a
 -- graduated bar after three. The contract only ever emits a clean

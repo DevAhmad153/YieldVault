@@ -9,11 +9,11 @@ import { VitePWA } from "vite-plugin-pwa";
 // the interim GitHub Pages preview (see /gh-pages-build.sh and
 // /.github/workflows/gh-pages.yml), where the whole site sits one level
 // deeper under the repo name (a GitHub Pages project site, not a
-// user/org site) -- /HarvestLock/coop/, not /coop/. Vercel sets
+// user/org site) -- /YieldVault/coop/, not /coop/. Vercel sets
 // VERCEL=1 during builds; the Pages workflow sets GITHUB_PAGES=true the
 // same way. Local `vite`/`vite build` runs have neither, so local dev
 // and standalone builds stay at root.
-const base = process.env.VERCEL ? "/coop/" : process.env.GITHUB_PAGES ? "/HarvestLock/coop/" : "/";
+const base = process.env.VERCEL ? "/coop/" : process.env.GITHUB_PAGES ? "/YieldVault/coop/" : "/";
 
 // Short commit SHA of the build, surfaced in the UI footer. Hosts that
 // build from a tarball (Vercel) or detached checkout expose the full SHA
@@ -49,8 +49,8 @@ export default defineConfig({
       // hardcode "/" here, this app is served from /coop/ in the
       // combined Vercel deployment.
       manifest: {
-        name: "HarvestLock — Cooperative Dashboard",
-        short_name: "HarvestLock Coop",
+        name: "YieldVault — Cooperative Dashboard",
+        short_name: "YieldVault Coop",
         description: "Track commitments, claim advance tranches, propose cancellations or reassignments.",
         theme_color: "#0b120f",
         background_color: "#0b120f",

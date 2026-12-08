@@ -25,7 +25,7 @@ function isParty(commitment: CommitmentDetailType, address: string): boolean {
 
 /**
  * PRD's must-have "dispute flagging with defined escalation"
- * (api/HANDOFF.md, HarvestLock-Contracts' Deployment 10). Two distinct
+ * (api/HANDOFF.md, YieldVault-Contracts' Deployment 10). Two distinct
  * shapes, not one, since flagging and resolving are genuinely different
  * mechanisms:
  *

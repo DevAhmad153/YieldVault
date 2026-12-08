@@ -14,7 +14,7 @@ import { buildServer } from "../src/server.js";
 
 /**
  * Every test here hits real Stellar testnet infrastructure — no mocks.
- * Same discipline as HarvestLock-Contracts/src/test.rs: a test that
+ * Same discipline as YieldVault-Contracts/src/test.rs: a test that
  * doesn't touch the network can't tell you the SDK usage is actually
  * right, only that the types line up.
  */
@@ -325,7 +325,7 @@ describe("stellar/deploy (live testnet writes)", () => {
       // that's an HTTP-layer check in server.ts, not a contract one, and
       // this test calls buildInvokeTransaction/initializeArgs directly)
       // so the deadline can actually lapse within a test, real time, the
-      // same demo-only reasoning HarvestLock-Contracts/HANDOFF.md uses for
+      // same demo-only reasoning YieldVault-Contracts/HANDOFF.md uses for
       // its short-window testnet deployments.
       //
       // A fresh `buyer` keypair, not the shared `deployer` account: this
@@ -385,7 +385,7 @@ describe("stellar/deploy (live testnet writes)", () => {
       // Called by neither the buyer nor the cooperative -- proves
       // expire_remainder_window is genuinely permissionless, not just
       // "works when I happen to also be a party," the same thing the
-      // contract-level testnet walk in HarvestLock-Contracts/HANDOFF.md
+      // contract-level testnet walk in YieldVault-Contracts/HANDOFF.md
       // proved with stellar-cli.
       await submitSingleSignerCall({
         contractId,
@@ -959,7 +959,7 @@ describe("oracle staleness bound (live testnet + real HTTP layer)", () => {
   // testnet contract -- not a mock -- so these assertions genuinely
   // exercise a cross-contract call to infrastructure this project
   // doesn't own. GBP, not NGN: confirmed via a real `assets()` call
-  // (HarvestLock-Contracts/HANDOFF.md's Deployment 8) that Reflector's
+  // (YieldVault-Contracts/HANDOFF.md's Deployment 8) that Reflector's
   // testnet fiat oracle doesn't quote NGN at all yet -- GBP is a stand-in
   // that proves the mechanism, not the production symbol.
   const REFLECTOR_FIAT_ORACLE = "CCSSOHTBL3LEWUCBBEB5NJFC2OKFRC74OWEIJIZLRJBGAAU4VMU5NV4W";
