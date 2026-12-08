@@ -19,14 +19,14 @@ Open Question 08 in the PRD is the gate on all of this: *"Is there a vetted inpu
 A voucher here is an entitlement, issued out of an advance tranche, that:
 
 - is **denominated in the escrow's settlement token** (the same `token` the commitment was initialized with — PRD §4.2's NGN-unit/stablecoin-rail model doesn't change);
-- is **redeemable at vetted input suppliers** for farm inputs, not cash (that is what keeps it a mitigation against the "lead absconds" case and keeps HarvestLock out of the lending/money-transmission question the PRD is careful about);
+- is **redeemable at vetted input suppliers** for farm inputs, not cash (that is what keeps it a mitigation against the "lead absconds" case and keeps YieldVault out of the lending/money-transmission question the PRD is careful about);
 - should be **transferable** at least to the extent a member can nominate who redeems it, and ideally between members; and
 - must **expire** on the same clock as the on-chain claim window, because the funds backing it disappear back to the buyer when `reclaim_advance_1/2` runs.
 
 Two facts about the current implementation constrain every design below:
 
 - **The advance is claimed to a party's wallet, not to a program.** `claim_advance_1/2` is cooperative-gated and pays the cooperative; `reclaim_advance_1/2` is buyer-gated and returns the funds once `claimWindowSecs` lapses. The escrow has no "pay this other address instead" parameter and no voucher concept.
-- **The API never holds a party's key** (`api/README.md`, "the API never holds a party's private key"). Any design where HarvestLock itself holds or moves the funds contradicts the one architecture principle the regulatory posture leans on hardest (PRD §4.5: "HarvestLock holds no keys to escrowed funds").
+- **The API never holds a party's key** (`api/README.md`, "the API never holds a party's private key"). Any design where YieldVault itself holds or moves the funds contradicts the one architecture principle the regulatory posture leans on hardest (PRD §4.5: "YieldVault holds no keys to escrowed funds").
 
 ## 3. The honest limit of every layered design
 
@@ -72,7 +72,7 @@ No new contract and no custody: a voucher is a **pre-signed Stellar transaction*
 **Mechanics**
 
 - At issuance the API builds a token-payment transaction: source = a dedicated cooperative-controlled voucher account (or the cooperative's wallet), destination = the registered supplier, amount = voucher value, `timeBounds` = voucher expiry, sequenced for one-time use. The cooperative signs it once; the signed envelope (or its hash) is the voucher record. The API stores it in the same `vouchers` row shape as Option 1; the supplier gets an SMS code mapped to it.
-- Redemption = code → API returns the signed envelope → supplier (or the API on the supplier's behalf) submits it to the network. Stellar's sequence-number rules make a second submission invalid; `timeBounds` makes it expire; low fees can be solved with a fee-bump transaction (HarvestLock as fee source spends only XLM, never escrow funds, and the inner signature survives the bump).
+- Redemption = code → API returns the signed envelope → supplier (or the API on the supplier's behalf) submits it to the network. Stellar's sequence-number rules make a second submission invalid; `timeBounds` makes it expire; low fees can be solved with a fee-bump transaction (YieldVault as fee source spends only XLM, never escrow funds, and the inner signature survives the bump).
 - Issuance and redemption are on-chain-verifiable without any new code deployed — the Stellar network is the enforcement layer.
 - The API can optionally be the submitter of last resort on redemption, but it never needs to hold a key to do so.
 
@@ -95,7 +95,7 @@ A separately deployed voucher contract; the escrow is untouched. The cooperative
 **Mechanics**
 
 - `issue(issuer = cooperative, token, amount, expiry, supplier_allowlist?)` — the cooperative moves the claimed tokens into the voucher contract and mints against them. Can be one bulk issuance for the cooperative or one per allocation member (batched in a single invocation to keep fees sane for 200 members — note PRD §4.3 explicitly prices the 200-payment split via SDP; on-chain per-member vouchers are a different cost class).
-- `redeem(holder, supplier, amount)` — burns/claims and transfers the backing token to a registered supplier. Requires the supplier's auth or an allow-list, and optionally a HarvestLock-issued attestation, depending on how much control is wanted.
+- `redeem(holder, supplier, amount)` — burns/claims and transfers the backing token to a registered supplier. Requires the supplier's auth or an allow-list, and optionally a YieldVault-issued attestation, depending on how much control is wanted.
 - `transfer(from, to, amount)` — real bearer transferability if the entitlement is token-shaped; omitted by design if not.
 - `expire` — permissionless after the deadline; unspent backing returns to the issuer (or a configured refund address).
 - No escrow status or method changes anywhere: the voucher contract's lifecycle hangs off the cooperative's wallet balance, and its expiry is set ≤ the escrow's remaining claim window by the issuing frontend.

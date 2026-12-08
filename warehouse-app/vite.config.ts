@@ -9,7 +9,7 @@ import { VitePWA } from "vite-plugin-pwa";
 // and the interim GitHub Pages preview (see /gh-pages-build.sh and
 // /.github/workflows/gh-pages.yml), where the whole site sits one level
 // deeper under the repo name (a GitHub Pages project site, not a
-// user/org site) -- /HarvestLock/warehouse/, not /warehouse/. Vercel
+// user/org site) -- /YieldVault/warehouse/, not /warehouse/. Vercel
 // sets VERCEL=1 during builds; the Pages workflow sets GITHUB_PAGES=true
 // the same way. Local `vite`/`vite build` runs have neither, so local
 // dev and standalone builds stay at root.
@@ -38,8 +38,8 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       manifest: {
-        name: "HarvestLock — Warehouse",
-        short_name: "HarvestLock Warehouse",
+        name: "YieldVault — Warehouse",
+        short_name: "YieldVault Warehouse",
         description: "Confirm deliveries and run warehouse-side commitment actions from the field, part-offline-tolerant for spotty connectivity.",
         theme_color: "#0b120f",
         background_color: "#0b120f",
@@ -57,5 +57,5 @@ export default defineConfig({
   define: {
     "import.meta.env.VITE_BUILD_SHA": JSON.stringify(buildSha()),
   },
-  base: process.env.VERCEL ? "/warehouse/" : process.env.GITHUB_PAGES ? "/HarvestLock/warehouse/" : "/",
+  base: process.env.VERCEL ? "/warehouse/" : process.env.GITHUB_PAGES ? "/YieldVault/warehouse/" : "/",
 });

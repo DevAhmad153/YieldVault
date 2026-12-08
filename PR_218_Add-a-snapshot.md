@@ -41,7 +41,7 @@ npm test
 
 **Notes & follow-ups**
 
-- The authoritative enum is in the contracts repo at `HarvestLock-Contracts/contracts/escrow/src/lib.rs`; the test mirrors the statuses used in the app's `index.css` and project docs. If the contract changes, update this test and the CSS mapping.
+- The authoritative enum is in the contracts repo at `YieldVault-Contracts/contracts/escrow/src/lib.rs`; the test mirrors the statuses used in the app's `index.css` and project docs. If the contract changes, update this test and the CSS mapping.
 - CI should run this test automatically when `coop-pwa` is part of the changeset; ensure `npm install` happens in CI before `npm test`.
 
 **Checklist**

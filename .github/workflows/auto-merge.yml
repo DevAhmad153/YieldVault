@@ -426,7 +426,7 @@ jobs:
                   if [ "${ALREADY_ASSIGN}" -eq 0 ]; then
                     ASSIGN_MSG="🤖 **Auto-merge bot** — 🚫 Closing: @${AUTHOR} is **not assigned to issue #${LINKED_ISSUE}**."
                     ASSIGN_MSG+=$'\n\n'
-                    ASSIGN_MSG+="HarvestLock is **assignment-first**: comment on #${LINKED_ISSUE} to request assignment and wait for a maintainer to assign you **before** opening a PR. Maintainers assign issues to avoid duplicate work and ensure quality review."
+                    ASSIGN_MSG+="YieldVault is **assignment-first**: comment on #${LINKED_ISSUE} to request assignment and wait for a maintainer to assign you **before** opening a PR. Maintainers assign issues to avoid duplicate work and ensure quality review."
                     ASSIGN_MSG+=$'\n\n'
                     ASSIGN_MSG+="If you have since been assigned to #${LINKED_ISSUE}, feel free to **reopen this PR** — it will be re-evaluated automatically."
                     ASSIGN_MSG+=$'\n\n'

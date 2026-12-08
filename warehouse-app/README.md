@@ -1,9 +1,9 @@
 # warehouse-app
 
-HarvestLock's third frontend — the warehouse operator's console. Built 5
+YieldVault's third frontend — the warehouse operator's console. Built 5
 Sept 2026 to close a real, named gap: `mark_checkpoint` and
 `confirm_delivery` are both warehouse-operator-gated in
-`HarvestLock-Contracts/contracts/escrow/src/lib.rs`, and both have been
+`YieldVault-Contracts/contracts/escrow/src/lib.rs`, and both have been
 live-verified at the contract/API layer since early in this project, but
 nothing in `buyer-app`/`coop-pwa` ever gave the warehouse operator a form
 to call them from — they were reachable only via a direct API call.
@@ -92,7 +92,7 @@ wiring against a mocked wallet. The two routes themselves
 (`mark_checkpoint` since the original state machine, `confirm-delivery`
 since the shortfall/grade work) were already live-verified against real
 testnet in earlier sessions — see `api/HANDOFF.md` and
-`HarvestLock-Contracts/HANDOFF.md` — so this app isn't re-proving routes
+`YieldVault-Contracts/HANDOFF.md` — so this app isn't re-proving routes
 that were already proven, only the frontend wiring to them.
 
 **A real gap this app's own `CommitmentDetail.tsx` surfaced while being

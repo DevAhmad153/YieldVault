@@ -10,7 +10,7 @@ section for the shared design, and `../HANDOFF.md` for what's live-verified.
 **Checked against the code, not from memory:** `src/server.ts` (routes),
 `src/stellar/multiParty.ts` (propose/finalize), `src/db/pendingMultisigProposals.ts`
 (Postgres staging), `src/db/migrations/004_generalize_multisig_proposals.sql`,
-`src/stellar/tx.ts` (submit), and `HarvestLock-Contracts`'
+`src/stellar/tx.ts` (submit), and `YieldVault-Contracts`'
 `contracts/escrow/src/lib.rs` (`reassign_buyer`, `require_once_each`) as of
 18 Oct 2026. If any of those change, update this file in the same change.
 
@@ -20,7 +20,7 @@ section for the shared design, and `../HANDOFF.md` for what's live-verified.
 sequenceDiagram
     autonumber
     actor B as Outgoing buyer (wallet)
-    participant API as HarvestLock API (Fastify)
+    participant API as YieldVault API (Fastify)
     participant DB as Postgres (pending_multisig_proposals)
     participant RPC as Stellar RPC / escrow contract
     actor C as Cooperative (wallet)
@@ -111,7 +111,7 @@ VS Code Markdown preview (with Mermaid support) and at <https://mermaid.live>.
 | 9 | Signing is a locked read-modify-write (`SELECT … FOR UPDATE`), so two parties signing at once can't clobber each other; a wrong signer or a repeat signature is rejected (400). | `signProposalEntry` (`src/db/pendingMultisigProposals.ts:102`) |
 | 10 | When every non-source entry is signed, the API rebuilds the transaction from stored pieces (deliberately **not** re-simulating) and flips the proposal to `ready`. | `finalizeMultiPartyProposal` (`src/stellar/multiParty.ts:140`), `markReady` (`:139`) |
 | 11 | The proposer signs `ready_xdr` classically and submits through the existing endpoint with `completeProposalId`; on success the proposal is marked `completed`. | `POST /transactions/submit` (`src/server.ts:895`), `markCompleted` (`src/db/pendingMultisigProposals.ts:143`) |
-| 12 | On-chain, all three parties' auth is verified and `buyer` is rewritten; no funds move. | `reassign_buyer` + `require_once_each` (`HarvestLock-Contracts/contracts/escrow/src/lib.rs`) |
+| 12 | On-chain, all three parties' auth is verified and `buyer` is rewritten; no funds move. | `reassign_buyer` + `require_once_each` (`YieldVault-Contracts/contracts/escrow/src/lib.rs`) |
 
 ## Edge cases and checks (all enforced in code, not just documented)
 

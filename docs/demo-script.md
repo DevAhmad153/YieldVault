@@ -1,8 +1,8 @@
 # Demo video script — pitch-only cut
 
-**Recorded — [watch it here](https://github.com/Agrisettle/HarvestLock/releases/tag/demo-v1).** ~108 seconds, matches the scene breakdown below exactly. What actually got captured, vs. what was originally planned:
+**Recorded — [watch it here](https://github.com/sworld007/YieldVault/releases/tag/demo-v1).** ~108 seconds, matches the scene breakdown below exactly. What actually got captured, vs. what was originally planned:
 
-- **Scenes 1, 2, 5** (landing page): the real, live [GitHub Pages preview](https://agrisettle.github.io/HarvestLock/), exactly as planned below.
+- **Scenes 1, 2, 5** (landing page): the real, live [GitHub Pages preview](https://sworld007.github.io/YieldVault/), exactly as planned below.
 - **Scenes 3, 4** (dashboards): upgraded from the original plan — rather than showing the GitHub Pages preview's UI with no data behind it, these were recorded against a **local API pointed at real Stellar testnet**, reading a real throwaway commitment (`CDMGPVBEFG35ULSRELQVI3FIATB53PKKJOUWXTPGJOLVJX4R5X27CFD4` and `CAX5JJ4UE3DYFZHBEJUMZ33R3S5I5Y6F4YVJ6ER2N33XL65EJFJOJ5FW`) driven through its actual on-chain lifecycle via `stellar-cli` for this recording — real status badges, real deadlines, real balances, not placeholder data. No local Postgres was available, so the unrelated `/commitments` cache-list feature was hidden for these shots (a recording-environment gap, not a product bug — see `api/HANDOFF.md`); the actual commitment-detail reads never touch Postgres at all.
 - **Voiceover**: Microsoft Edge neural TTS (`edge-tts`, free, no API key, voice `en-US-AndrewNeural`), not ElevenLabs — generated from this file's exact narration text, word-for-word.
 - **Wallet-gated sections** (Cancel/Reassign/Dispute, the primary lock/settle button): correctly render nothing in the recording, since no Freighter extension was available to connect a real wallet — same long-documented limitation as this project's own test suites. Real, honest behavior, not a bug.
@@ -13,10 +13,10 @@ The original plan (kept below for reference and for anyone re-recording this):
 
 ## Scene 1 — Hook (0:00–0:15)
 
-**Screen:** Landing page hero (`agrisettle.github.io/HarvestLock`), on load, before scrolling.
+**Screen:** Landing page hero (`sworld007.github.io/YieldVault`), on load, before scrolling.
 
 **Voiceover:**
-> "A cooperative needs capital before harvest. A buyer wants supply assurance. Right now, one of them has to trust the other's word. HarvestLock removes that — with an escrow contract on Stellar."
+> "A cooperative needs capital before harvest. A buyer wants supply assurance. Right now, one of them has to trust the other's word. YieldVault removes that — with an escrow contract on Stellar."
 
 **On-screen caption:** *Forward commitments, without the trust problem.*
 
@@ -62,7 +62,7 @@ The original plan (kept below for reference and for anyone re-recording this):
 **Voiceover:**
 > "This is pre-pilot software, running on Stellar testnet — no cooperative or buyer has moved real money through it yet, and we say so, openly, in the docs. Everything you just saw is real, tested code, not a mockup. If you want to see how it works, or help build what's still open — the repository's public, right now."
 
-**On-screen caption:** *github.com/Agrisettle/HarvestLock*
+**On-screen caption:** *github.com/sworld007/YieldVault*
 
 ---
 

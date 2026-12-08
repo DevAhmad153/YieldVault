@@ -1,4 +1,4 @@
-# HarvestLock — security.txt (RFC 9116)
+# YieldVault — security.txt (RFC 9116)
 # https://www.rfc-editor.org/rfc/rfc9116.html
 #
 # Served from /.well-known/security.txt on the public site (Vite copies
@@ -15,4 +15,4 @@
 Contact: mailto:samuelojetunde898@gmail.com
 Expires: 2027-10-17T00:00:00.000Z
 Preferred-Languages: en
-Policy: https://github.com/Agrisettle/HarvestLock/blob/main/SECURITY.md
+Policy: https://github.com/sworld007/YieldVault/blob/main/SECURITY.md

@@ -31,7 +31,7 @@ import { NETWORK_PASSPHRASE } from "./env";
 
 declare global {
   interface Window {
-    __harvestlockE2eFreighter: (request: unknown) => Promise<Record<string, unknown>>;
+    __yieldvaultE2eFreighter: (request: unknown) => Promise<Record<string, unknown>>;
   }
 }
 
@@ -46,7 +46,7 @@ interface FreighterRequest {
 export async function connectInjectedWallet(page: Page, signer: Keypair): Promise<void> {
   const publicKey = signer.publicKey();
 
-  await page.exposeFunction("__harvestlockE2eFreighter", async (raw: unknown) => {
+  await page.exposeFunction("__yieldvaultE2eFreighter", async (raw: unknown) => {
     const request = (raw ?? {}) as FreighterRequest;
     switch (request.type) {
       case "REQUEST_ACCESS":
@@ -97,7 +97,7 @@ export async function connectInjectedWallet(page: Page, signer: Keypair): Promis
       void (async () => {
         let response: Record<string, unknown>;
         try {
-          response = await window.__harvestlockE2eFreighter(request);
+          response = await window.__yieldvaultE2eFreighter(request);
         } catch (err) {
           response = { apiError: { code: -1, message: err instanceof Error ? err.message : String(err) } };
         }

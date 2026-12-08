@@ -1,4 +1,4 @@
-# HarvestLock
+# YieldVault
 
 *Pre-harvest commodity commitments, settled against an independent warehouse receipt, with farmer-level allocation recorded on chain.*
 
@@ -26,7 +26,7 @@ Five changes account for most of this rewrite. Each is explained where it appear
 
 | # | Change | Reason |
 |---|---|---|
-| 01 | **Warehouse-anchored, not field-anchored.** A commodity warehouse operator becomes the keystone partner and the delivery oracle. | v0.2 made HarvestLock personally responsible for physical delivery verification, grading, and dispute arbitration — a field-operations business a small team cannot run. Nigeria already has this infrastructure at scale. |
+| 01 | **Warehouse-anchored, not field-anchored.** A commodity warehouse operator becomes the keystone partner and the delivery oracle. | v0.2 made YieldVault personally responsible for physical delivery verification, grading, and dispute arbitration — a field-operations business a small team cannot run. Nigeria already has this infrastructure at scale. |
 | 02 | **Unit of account is NGN; settlement rail is stablecoin.** | v0.2 denominated contracts in USDC, which silently made every forward contract an FX forward as well. Neither party signed up for that exposure. |
 | 03 | **The marketplace is cut from v1.** Bring-your-own-counterparty. | A two-sided cold start solved simultaneously with field ops, regulation, and contract development is three problems too many. |
 | 04 | **Farmer-level allocation recorded on chain from day one**, with disbursement moving from cooperative wallet to individual wallets progressively. | v0.2's own success metric asked whether benefit reached farmers rather than the lead, and the design had no answer. This is also the strongest available answer to "why does this need Stellar." |
@@ -36,9 +36,9 @@ Five changes account for most of this rewrite. Each is explained where it appear
 
 ## Executive summary
 
-HarvestLock lets a farmer cooperative and a commodity buyer agree price and quantity before harvest, with the buyer's deposit held in a Soroban escrow and released against an independent warehouse operator's grading and weighing receipt rather than against anybody's say-so. A capped portion reaches the cooperative before harvest as structured input access. Each member farmer's share of the contract is recorded on chain at lock-in, so what is owed to whom is verifiable by the farmers themselves rather than asserted by the cooperative lead.
+YieldVault lets a farmer cooperative and a commodity buyer agree price and quantity before harvest, with the buyer's deposit held in a Soroban escrow and released against an independent warehouse operator's grading and weighing receipt rather than against anybody's say-so. A capped portion reaches the cooperative before harvest as structured input access. Each member farmer's share of the contract is recorded on chain at lock-in, so what is owed to whom is verifiable by the farmers themselves rather than asserted by the cooperative lead.
 
-Contracts are denominated in Naira and settled in stablecoin. HarvestLock never converts to fiat and never holds a Naira balance; cash-out happens through licensed Stellar anchors.
+Contracts are denominated in Naira and settled in stablecoin. YieldVault never converts to fiat and never holds a Naira balance; cash-out happens through licensed Stellar anchors.
 
 v1 does not include a marketplace. It serves cooperative-buyer pairs who already trade with each other and lack an instrument, not strangers who need matching.
 
@@ -64,8 +64,8 @@ Smallholders sell at the moment of maximum weakness: harvest, when the crop is p
 **Goals — v1**
 
 - Forward purchase agreement denominated in NGN, backed by a real stablecoin deposit in a neutral contract.
-- Release conditioned on an **independent warehouse operator's grading receipt**, not HarvestLock's judgment.
-- Capped, tranched pre-harvest advance, preferentially as input vouchers, that does not make HarvestLock a lender.
+- Release conditioned on an **independent warehouse operator's grading receipt**, not YieldVault's judgment.
+- Capped, tranched pre-harvest advance, preferentially as input vouchers, that does not make YieldVault a lender.
 - An **on-chain allocation ledger** recording each member farmer's share at lock-in.
 - Prove one cooperative and one buyer can complete a full cycle with acceptable friction.
 - Reach mainnet with a usable interface — an explicit SCF v7 funding gate, not a nice-to-have.
@@ -78,7 +78,7 @@ Smallholders sell at the moment of maximum weakness: harvest, when the crop is p
 - Tokenized warehouse receipts as tradable instruments (Phase 4).
 - Parametric insurance (Phase 4).
 - More than one crop, region, warehouse partner.
-- HarvestLock ever touching fiat.
+- YieldVault ever touching fiat.
 
 ---
 
@@ -86,7 +86,7 @@ Smallholders sell at the moment of maximum weakness: harvest, when the crop is p
 
 ### 4.1 The keystone decision: warehouse-anchored
 
-v0.2's fatal operational assumption was that HarvestLock would verify physical delivery. It cannot, at any scale worth having, and pretending otherwise put a solo team in rural depots arbitrating whether maize is Grade A.
+v0.2's fatal operational assumption was that YieldVault would verify physical delivery. It cannot, at any scale worth having, and pretending otherwise put a solo team in rural depots arbitrating whether maize is Grade A.
 
 Nigeria already has this. AFEX runs an electronic warehouse receipt system, weighs and grades professionally, marks commodities to market in real time, links receipts to financiers, and has already explored blockchain-based receipt verification.
 
@@ -107,7 +107,7 @@ Anchoring to a warehouse operator resolves six open problems in v0.2 at once:
 >
 > AFEX already offers smallholders storage, better price discovery, competitive buyer access, and receipt-backed finance — a meaningful share of what v0.2 proposed to build, already operating at scale. At 45 warehouses that read as a strong regional operator worth approaching. At **200+ warehouses, 500,000+ farmers, DFI backing and an eight-country expansion plan**, it is a dominant incumbent well capitalised enough to build the forward-commitment layer itself, and a pre-product team approaches it as a supplicant rather than a peer. Healthy partner, harder negotiation, larger competitive risk. The wedge against that incumbency is narrow and should be defended narrowly:
 >
-> - **Pre-planting commitment and capital.** Receipt systems help *after* harvest, once there is grain to deposit. HarvestLock's contract exists before the seed goes in.
+> - **Pre-planting commitment and capital.** Receipt systems help *after* harvest, once there is grain to deposit. YieldVault's contract exists before the seed goes in.
 > - **Farmer-level distribution transparency.** Operators transact with cooperatives too, and inherit the same opacity about what reaches members.
 > - **Cross-border buyers.** Receipt systems are domestic and Naira-denominated. Stablecoin settlement opens the buyer side to diaspora and foreign purchasers.
 > - **Programmable multi-party settlement.** Conditional, tranched, split payments a receipt system does not attempt.
@@ -133,7 +133,7 @@ This has a consequence to surface rather than bury: **someone still bears FX ris
 
 ### 4.3 Why Stellar — the honest version
 
-This section exists because SCF grades "Use of Stellar" explicitly and warns against superficial integration. The weakest version of HarvestLock — two Nigerians trading with each other, settling in stablecoin, when Nigerian bank transfers are already fast and cheap — has no good answer. The architecture below is chosen so the answer is real.
+This section exists because SCF grades "Use of Stellar" explicitly and warns against superficial integration. The weakest version of YieldVault — two Nigerians trading with each other, settling in stablecoin, when Nigerian bank transfers are already fast and cheap — has no good answer. The architecture below is chosen so the answer is real.
 
 | Capability | Stellar mechanism | Why it is not incidental |
 |---|---|---|
@@ -142,7 +142,7 @@ This section exists because SCF grades "Use of Stellar" explicitly and warns aga
 | Conditional, expiring advance tranches | Native claimable balances with time predicates | An advance reverting to the buyer on a missed checkpoint is a native primitive, not custom logic. Smaller audit surface. |
 | Cross-asset settlement | Path payments through the Stellar DEX | Buyer pays one asset, cooperative receives another, atomically, at oracle reference. |
 | FX reference | Reflector, SEP-40 | Live, standardized, already integrated across the ecosystem. |
-| Fiat cash-out | Licensed anchors, SEP-24, NGNC | HarvestLock never touches fiat. Regulatory posture depends on this. |
+| Fiat cash-out | Licensed anchors, SEP-24, NGNC | YieldVault never touches fiat. Regulatory posture depends on this. |
 | Conditional release, tranching, allocation ledger, assignability | Soroban | Genuinely requires programmable contracts. Native multisig cannot express any of it. |
 
 > **Correction to an earlier critique**
@@ -161,14 +161,14 @@ Reflector provides FX and crypto price feeds. **It does not provide Nigerian mai
 
 > **Correction — v0.3 and v0.4 stated this wrongly**
 >
-> Earlier versions asserted a flat **₦2 billion** minimum capital requirement as settled law applying to HarvestLock. That conflated two separate instruments and picked the worst tier of each. The accurate position:
+> Earlier versions asserted a flat **₦2 billion** minimum capital requirement as settled law applying to YieldVault. That conflated two separate instruments and picked the worst tier of each. The accurate position:
 
 | Instrument | Status | Tiers |
 |---|---|---|
 | **SEC Circular 26-1** 16 Jan 2026 | **Issued and binding.** Compliance deadline 30 June 2027 | Digital Asset Exchanges and custodians **₦2bn** (raised from ₦500m) · Digital Asset Offering Platforms **₦1bn** · Ancillary VASPs **₦300m** |
 | **Proposed Rules — Digital and Virtual Asset Operations, Custody and Markets** published 20 Aug 2026 | **[DRAFT]** Comments close **3 Sept 2026** | Exchanges and custodians **₦2bn** · Digital asset platform operators *and real-world asset tokenisation platforms* **₦500m** · VASPs generally **₦200m** · registration fee **₦30m** · fidelity insurance bond ≥25% of minimum paid-up capital |
 
-Three consequences follow, and they improve HarvestLock's position rather than worsening it:
+Three consequences follow, and they improve YieldVault's position rather than worsening it:
 
 - **₦2bn is the exchange-and-custodian tier, not a floor.** A non-custodial escrow platform that never holds keys and never touches fiat plausibly sits at the ₦200m VASP tier, or ₦500m if it is read as a platform operator. That is a difference of roughly an order of magnitude, and the entire "never touch fiat, never hold keys" design in this section is what argues for the lower tier. The design was right; the stated stake was wrong.
 - **The draft names "real-world asset tokenisation platforms" explicitly** at ₦500m. Phase 4's tokenized warehouse receipts now have a named regulatory category and a price — no longer an unmapped risk.
@@ -180,14 +180,14 @@ Three consequences follow, and they improve HarvestLock's position rather than w
 
 The scope of "facilitated" remains unsettled and still requires Nigerian counsel. Design responses, in order of strength:
 
-1. **HarvestLock holds no keys to escrowed funds.** Release requires buyer plus warehouse-operator attestation. HarvestLock operates the software; it is not a signer.
-2. **HarvestLock never converts to fiat.** The cooperative off-ramps through a licensed anchor, under that anchor's licence and KYC.
+1. **YieldVault holds no keys to escrowed funds.** Release requires buyer plus warehouse-operator attestation. YieldVault operates the software; it is not a signer.
+2. **YieldVault never converts to fiat.** The cooperative off-ramps through a licensed anchor, under that anchor's licence and KYC.
 3. **Escrow is non-custodial by construction** — release conditions fixed at lock-in, with no unilateral drain, pause, or redirect.
-4. **Arbitration is separated from custody.** Where a human tiebreak is unavoidable, the arbitration key sits with a party that is not HarvestLock.
+4. **Arbitration is separated from custody.** Where a human tiebreak is unavoidable, the arbitration key sits with a party that is not YieldVault.
 
 > **Staging honesty**
 >
-> In a v1 pilot with one warehouse partner, HarvestLock may have no credible alternative to holding a tiebreak key. If so, that is a temporary, disclosed position with a written path to handing it over — not a permanent design. It should be disclosed to the regulator, not discovered by them.
+> In a v1 pilot with one warehouse partner, YieldVault may have no credible alternative to holding a tiebreak key. If so, that is a temporary, disclosed position with a written path to handing it over — not a permanent design. It should be disclosed to the regulator, not discovered by them.
 
 ### 4.6 Key management
 
@@ -207,7 +207,7 @@ v0.2 did not address this, and it is a first-order risk for the actual user popu
     offline queue)  │                        │
                     ▼                        ▼
               ┌────────────────────────────────────┐
-              │        HarvestLock API             │
+              │        YieldVault API             │
               │  contracts · allocation · vouchers │
               └───────┬──────────────┬─────────────┘
                       │              │
@@ -233,7 +233,7 @@ v0.2 did not address this, and it is a first-order risk for the actual user popu
               └───────────────────────┘
 ```
 
-HarvestLock sits beside the value flow, not inside it. Funds move buyer → contract → farmers, with the warehouse operator gating release.
+YieldVault sits beside the value flow, not inside it. Funds move buyer → contract → farmers, with the warehouse operator gating release.
 
 ### 4.8 Contract design
 
@@ -337,7 +337,7 @@ Rows marked **[NEW]**  were absent from v0.2.
 |---|---|
 | **Side-selling** — cooperative takes advance, sells elsewhere | Advance conditioned on exclusivity; forfeits escrow balance to buyer; permanent bar. Warehouse anchoring materially reduces this: grain must physically arrive at the depot to settle. |
 | **Partial delivery** | Pre-agreed proportional adjustment; advance not clawed back |
-| **Grade mismatch** | Operator's grading is authoritative; pre-agreed grade-price table; operator's appeals process, not a HarvestLock dispute |
+| **Grade mismatch** | Operator's grading is authoritative; pre-agreed grade-price table; operator's appeals process, not a YieldVault dispute |
 | **Over-delivery** | Buyer right of first refusal at contract unit price; excess otherwise released to cooperative |
 | **Total crop failure after advance** | Buyer absorbs. Must be disclosed as the cost of forward purchase, in writing, at onboarding |
 | **Buyer defaults on balance** | Escrowed deposit forfeits to cooperative; permanent bar |
@@ -367,13 +367,13 @@ Reordered by what would most damage the product if false. **A1 was ranked second
 | ID | Assumption | If false |
 |---|---|---|
 | A1 | **Buyers will commit ahead at all.** They must accept locked price, early payment, idle capital at 20%+ rates, crop-failure exposure, and FX risk — against simply buying at harvest as they do now. | **Test first, before any build.** If the motivation is real it is supply assurance and grade certainty, not price. Three declines means the structure is wrong. |
-| A2 | **Price and payment timing is the binding constraint** — not storage, logistics, or market access. | If it is storage, the warehouse partner already solves it and HarvestLock is redundant |
+| A2 | **Price and payment timing is the binding constraint** — not storage, logistics, or market access. | If it is storage, the warehouse partner already solves it and YieldVault is redundant |
 | A3 | **A cooperative will accept member-level transparency.** | The primary "why Stellar" justification is unavailable and the product reduces to escrow |
 | A4 | **A warehouse operator will partner rather than compete.** | The architecture depends on it. No fallback currently exists |
 | A5 | **Lead plus co-signer is a real fraud check.** | Both may collude. Genuine independence requires the operator or an apex body in the recovery and release sets |
 | A6 | **Farmers want a live FX figure.** | It may erode trust when it moves. Test whether a periodically-fixed reference rate is preferred |
 | A7 | **Forward pricing caps upside.** | Must be explained at onboarding in the same breath as the protection |
-| A8 | **HarvestLock can be neutral** while recruiting both sides and charging a fee. | Fee structure and recusal must be published before the first contract |
+| A8 | **YieldVault can be neutral** while recruiting both sides and charging a fee. | Fee structure and recusal must be published before the first contract |
 
 ---
 
@@ -429,7 +429,7 @@ SCF v7 disburses in four tranches: 10% on award, 20% at MVP, 30% at testnet, 40%
 | 11 | Nigerian data-protection counsel to confirm the salted-hash allocation design satisfies NDPA s.34 and GAID 2025 (§4.8, §16.1) |
 | 12 | Can TIRM be accessed directly, or only through a licensed bank or wallet provider? Determines whether SIM-swap screening is buildable or must be contracted (§16.1) |
 | 05 | Escrow denomination: NGNC, USDC with top-up, or split (§4.2) |
-| 06 | Who holds the arbitration key if not HarvestLock, from day one? |
+| 06 | Who holds the arbitration key if not YieldVault, from day one? |
 | 07 | Will a cooperative accept Rung 1 transparency? |
 | 08 | Is there a vetted input supplier who will accept vouchers, or does v1 default to capped cash? |
 | 09 | **[BLOCKING]** Co-founder. Required for SCF Kickstart eligibility and for delivery |
@@ -440,9 +440,9 @@ SCF v7 disburses in four tranches: 10% on award, 20% at MVP, 30% at testnet, 40%
 
 A 2026 study in *Frontiers in Sustainable Food Systems* — "When verification is not enough" — argues that repeated blockchain pilot failures in smallholder value chains reflect a **misdiagnosis of the constraint**, not inadequate technology. Cryptographic verification concerns the integrity of the record, not the veracity of its content or the reliability of the parties. Blockchain documents fraud permanently without constraining it when enforcement is absent.
 
-It identifies four *joint-sufficiency* preconditions that must hold before deployment, and finds that failed projects — Wala/Dala, Twiga, Binkabi, AgriLedger — lacked several, while the successes (BanQu with AB InBev; AgriDigital in Australia) met all four through institutional anchoring. HarvestLock scored honestly against them:
+It identifies four *joint-sufficiency* preconditions that must hold before deployment, and finds that failed projects — Wala/Dala, Twiga, Binkabi, AgriLedger — lacked several, while the successes (BanQu with AB InBev; AgriDigital in Australia) met all four through institutional anchoring. YieldVault scored honestly against them:
 
-| P | Precondition | HarvestLock v0.3 |
+| P | Precondition | YieldVault v0.3 |
 |---|---|---|
 | P1 | **Stable counterparty identity** — persistent verifiable identity tied to legal entities and transaction history | **Partial.** Cooperative and buyer yes, via Tier 0–2 and NIN/BVN/CAC. Individual farmers no — Tier 3 is deliberately shallow. This weakens the allocation ledger, which is precisely the differentiator |
 | P2 | **Credible enforcement backstop** — courts, boards, or arbitration actually reachable by smallholders | **Partial, and only via the warehouse anchor.** Deposit forfeiture and a platform ban are weak. Nigerian courts are not realistically reachable by a rural cooperative. A licensed exchange with a grading-appeals process is the only real backstop available — which elevates A4 from architectural preference to precondition supplier |
@@ -510,9 +510,9 @@ The WRS literature names the dominant failure mode of African commodity contract
 
 ### 15.3 What the product has actually become
 
-The institutional-anchor pivot in §13 solves the preconditions, but it quietly changes what HarvestLock *is*, and that change has not been acknowledged anywhere else in this document.
+The institutional-anchor pivot in §13 solves the preconditions, but it quietly changes what YieldVault *is*, and that change has not been acknowledged anywhere else in this document.
 
-The founding thesis was that smallholders could reach better-paying buyers they could not otherwise access. Once the design requires a single large, well-capitalised off-taker, that claim collapses: **large buyers already run outgrower schemes.** The farmer's counterparty is no longer someone new. What HarvestLock adds inside that relationship is transparency and programmable settlement — not market access.
+The founding thesis was that smallholders could reach better-paying buyers they could not otherwise access. Once the design requires a single large, well-capitalised off-taker, that claim collapses: **large buyers already run outgrower schemes.** The farmer's counterparty is no longer someone new. What YieldVault adds inside that relationship is transparency and programmable settlement — not market access.
 
 §14's arithmetic independently confirms where the value sits: fee income scales with ticket size, not with farmer count. The customer is the off-taker.
 
@@ -524,11 +524,11 @@ The founding thesis was that smallholders could reach better-paying buyers they 
 
 > **And it moves toward an occupied position**
 >
-> BanQu with AB InBev — cited in §13 as the success case to emulate — *is* enterprise-funded supply-chain transparency reaching smallholders. Pivoting to an institutional anchor moves HarvestLock toward BanQu's ground rather than away from it. What still distinguishes it is narrow and should be stated as narrowly as this: **a forward-commitment escrow with tranched pre-harvest capital release, sold as infrastructure to a large off-taker, settled on Stellar against a licensed exchange's receipt.** BanQu is traceability and payment record; it is not forward finance. That gap is real, but it is the whole of the gap.
+> BanQu with AB InBev — cited in §13 as the success case to emulate — *is* enterprise-funded supply-chain transparency reaching smallholders. Pivoting to an institutional anchor moves YieldVault toward BanQu's ground rather than away from it. What still distinguishes it is narrow and should be stated as narrowly as this: **a forward-commitment escrow with tranched pre-harvest capital release, sold as infrastructure to a large off-taker, settled on Stellar against a licensed exchange's receipt.** BanQu is traceability and payment record; it is not forward finance. That gap is real, but it is the whole of the gap.
 
 ### 15.4 Scalability verdict
 
-As specified for smallholder cooperatives, HarvestLock does not scale: seasonal frequency fails P3, ticket size cannot carry high-touch verification, and each new region needs a new warehouse partner and new legal ground. It scales only along one axis — **larger, institutional, repeat counterparties**. Every independent line of evidence gathered points there: the P3 precondition, the unit economics, the BanQu and AgriDigital success pattern, and the pivots the Nigerian agritech survivors actually made.
+As specified for smallholder cooperatives, YieldVault does not scale: seasonal frequency fails P3, ticket size cannot carry high-touch verification, and each new region needs a new warehouse partner and new legal ground. It scales only along one axis — **larger, institutional, repeat counterparties**. Every independent line of evidence gathered points there: the P3 precondition, the unit economics, the BanQu and AgriDigital success pattern, and the pivots the Nigerian agritech survivors actually made.
 
 ---
 
@@ -566,7 +566,7 @@ These did not exist in the cooperative-and-wholesaler model. They are the cost o
 
 | Case | Handling |
 |---|---|
-| **Contract upgradeability contradicts the non-custodial claim** | A live bug in a deployed escrow holding season-long funds must be fixable; but an upgrade key is exactly the unilateral control §4.5 promises does not exist, and a regulator will read it that way. Unresolved tension. Least-bad answer: no upgrade key, formally verified release paths, an audit before mainnet via the SCF Audit Bank subsidy, and a documented migration requiring both counterparties’ signatures rather than HarvestLock’s |
+| **Contract upgradeability contradicts the non-custodial claim** | A live bug in a deployed escrow holding season-long funds must be fixable; but an upgrade key is exactly the unilateral control §4.5 promises does not exist, and a regulator will read it that way. Unresolved tension. Least-bad answer: no upgrade key, formally verified release paths, an audit before mainnet via the SCF Audit Bank subsidy, and a documented migration requiring both counterparties’ signatures rather than YieldVault’s |
 | **Oracle stale or unavailable at settlement** | Settlement converts an NGN obligation at the oracle rate. If Reflector is stale or down, settlement must not silently use a bad price. Requires a staleness bound, a hold state when breached, and a named manual fallback — none currently specified |
 | **Stablecoin depeg or issuer failure** | §4.2 notes NGNC issuer concentration but assigns it no handling. A depeg between lock-in and settlement transfers real loss to whichever side holds the escrowed asset. Needs a depeg threshold that pauses settlement and a stated loss-allocation rule agreed at lock-in |
 | **Allocation rounding remainders** | Splitting an indivisible balance across 200 members leaves a remainder. Unspecified remainder handling either strands value or silently favours whoever is last in the list. Name the policy — largest-remainder to the cooperative account, disclosed — rather than letting integer division decide |
@@ -577,7 +577,7 @@ These did not exist in the cooperative-and-wholesaler model. They are the cost o
 
 | Case | Handling |
 |---|---|
-| **Receipt double-pledging** | The historic failure mode of African warehouse receipt systems: the same grain pledged to a HarvestLock contract and to a bank loan simultaneously. A single operator’s e-WRS prevents this internally; nothing prevents it *across* systems. Requires the operator to flag lien status on attestation, and a policy of refusing receipts already encumbered |
+| **Receipt double-pledging** | The historic failure mode of African warehouse receipt systems: the same grain pledged to a YieldVault contract and to a bank loan simultaneously. A single operator’s e-WRS prevents this internally; nothing prevents it *across* systems. Requires the operator to flag lien status on attestation, and a policy of refusing receipts already encumbered |
 | **Quality degrades in storage** | Grade is fixed at intake, but settlement may occur weeks later. Moisture, pests and aflatoxin can move grain between grades. Whoever bears that loss must be stated at lock-in — currently silent, and it sits precisely on the seam between the operator’s liability and the buyer’s |
 | **Partial withdrawal before settlement** | A cooperative under cash pressure withdraws part of the deposited lot. Settlement then references grain no longer present. Attestation must be against a locked, non-withdrawable lot for the contract’s duration |
 | **Warehouse at capacity in peak season** | Everyone harvests at once — the same seasonality that causes the price crash causes storage contention. A contract that cannot deliver into a full depot fails through no party’s fault. Needs pre-booked capacity as part of the operator agreement, not assumed availability |
@@ -625,7 +625,7 @@ Deploy. Do not fork. Everything else is TypeScript and Rust, which is two langua
 
 ```
 Soroban contract (Rust/WASM) ......... one instance per commitment, on Stellar
-HarvestLock API (TypeScript) ......... contracts · allocation · vouchers · attestation intake
+YieldVault API (TypeScript) ......... contracts · allocation · vouchers · attestation intake
 PostgreSQL ........................... app state + off-chain identity map (wipeable, encrypted)
 SDP (Go, unmodified) + its Postgres ... phone-provisioned wallets, split payout
 Termii ............................... SMS to members and cooperative

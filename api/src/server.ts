@@ -119,7 +119,7 @@ async function requireNotBarred(address: string, fieldName: string): Promise<voi
  * Contract methods that take no arguments beyond the invocation itself —
  * every escrow lifecycle transition except `initialize`. Source of truth
  * for which party's key must sign each one is the require_auth() calls in
- * HarvestLock-Contracts/contracts/escrow/src/lib.rs, not this list — this
+ * YieldVault-Contracts/contracts/escrow/src/lib.rs, not this list — this
  * list only decides which HTTP method names are servable, the contract
  * itself enforces who's allowed to actually do it.
  */
