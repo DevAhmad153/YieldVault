@@ -11,6 +11,8 @@ jobs:
     name: Dependency Review
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+
       - name: Review dependency changes
         uses: actions/dependency-review-action@v5
         with:
