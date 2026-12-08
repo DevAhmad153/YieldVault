@@ -167,22 +167,9 @@ here. Security issues specifically go through [`SECURITY.md`](./SECURITY.md),
 not a public issue. Everyone participating is expected to follow the
 [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 
-## Organization
-
-<a href="https://github.com/Agrisettle"><img src="./site/public/wordmark-agrisettle.png" alt="Agrisettle" width="360" /></a>
-
-Part of [Agrisettle](https://github.com/Agrisettle) ([LinkedIn](https://www.linkedin.com/company/agrisettle)) — settlement infrastructure
-for agricultural commodity trade, of which YieldVault is the first product.
-
-## Maintainer
-
-<a href="https://github.com/samjay8"><img src="./site/public/samuel-ojetunde.png" alt="Samuel Ojetunde" width="120" style="border-radius: 50%;" /></a>
-
-**[Samuel Ojetunde](https://github.com/samjay8)** — Project Maintainer & Founder.
-
 ## Founder
 
-**Okikijesu Joseph Ajayi** — Founder.
+**TANIMOWO LATEEF** — Founder.
 
 ## License
 
