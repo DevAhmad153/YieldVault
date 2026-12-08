@@ -180,6 +180,10 @@ for agricultural commodity trade, of which YieldVault is the first product.
 
 **[Samuel Ojetunde](https://github.com/samjay8)** — Project Maintainer & Founder.
 
+## Founder
+
+**Okikijesu Joseph Ajayi** — Founder.
+
 ## License
 
 Apache-2.0 — see [`LICENSE`](./LICENSE).
