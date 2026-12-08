@@ -1,6 +1,6 @@
 # site
 
-The public face of HarvestLock — a single-page site, not a logged-in
+The public face of YieldVault — a single-page site, not a logged-in
 product surface. Built with real content (live testnet contract address,
 actual GitHub links, honest pre-validation status) rather than placeholder
 copy standing in for a product that doesn't exist yet.
@@ -74,7 +74,7 @@ and links back to the site and repository.
 
 ## Notes for whoever touches this next
 
-- The page metadata describes HarvestLock as a **testnet prototype**. The
+- The page metadata describes YieldVault as a **testnet prototype**. The
   reference contract is live on Stellar testnet, but there is no production
   pilot or mainnet deployment yet. Both pages use the shared branded OG image;
   its “Stellar testnet — live” label reflects that status, and its alt text

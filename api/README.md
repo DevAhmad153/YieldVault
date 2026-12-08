@@ -1,6 +1,6 @@
 # api
 
-HarvestLock API (TypeScript/Node, Fastify). Talks to the deployed Soroban
+YieldVault API (TypeScript/Node, Fastify). Talks to the deployed Soroban
 escrow contract via `@stellar/stellar-sdk`, mirrors on-chain state into
 Postgres for fast/listable reads, and will eventually own the allocation
 ledger's off-chain identity map, voucher issuance/redemption tracking, and
@@ -21,7 +21,7 @@ calls:
    simulates the transaction, returns unsigned XDR.
 2. The caller's own wallet signs it — buyer, cooperative, or warehouse
    operator, whichever `require_auth()` the contract method actually
-   needs (see `HarvestLock-Contracts/contracts/escrow/src/lib.rs`).
+   needs (see `YieldVault-Contracts/contracts/escrow/src/lib.rs`).
 3. `POST /transactions/submit` — the API submits the signed envelope,
    polls until it lands, and (optionally, via `refreshContractId`)
    refreshes the Postgres cache from a fresh chain read.
@@ -196,7 +196,7 @@ computes `settlement_bps` (the combined quantity x grade multiplier)
 and `settle` pays the cooperative only what's still owed against it —
 already-claimed advances are never clawed back, and the buyer gets
 back whatever of the funded remainder isn't owed as a shortfall
-refund. See `HarvestLock-Contracts/HANDOFF.md`'s Deployment 6 entry for
+refund. See `YieldVault-Contracts/HANDOFF.md`'s Deployment 6 entry for
 the exact math, live-verified on testnet.
 
 ### Allocation ledger (PRD §4.8/§16.1)
@@ -281,7 +281,7 @@ no-arg methods, so they go through the existing generic `/tx/:method`
 route same as any other lifecycle call). A missed `fund_fx_shortfall`
 deadline reuses `Status::Defaulted`, so the existing reputation
 machinery (`applyReputationConsequences`) bars the buyer automatically
-with zero API changes. See `HarvestLock-Contracts/HANDOFF.md`'s
+with zero API changes. See `YieldVault-Contracts/HANDOFF.md`'s
 Deployment 9 for the contract-level detail and a genuine live cross-rate
 top-up. Also worth knowing: Reflector's real testnet fiat-rate oracle
 doesn't quote NGN at all as of this writing (confirmed via its own
@@ -296,7 +296,7 @@ the commitment's buyer, cooperative, or warehouse operator freeze it —
 `NotAParty` error is the actual check, this route only validates the
 address is well-formed). Once flagged, the contract's `status` is
 `Disputed`, which blocks every other lifecycle call by construction —
-see `HarvestLock-Contracts`' module doc for why no extra gating was
+see `YieldVault-Contracts`' module doc for why no extra gating was
 needed anywhere else for that.
 
 Getting out of `Disputed` needs **all three** parties' auth, same shape
@@ -314,11 +314,11 @@ refusing to consent.
 **This still isn't arbitration.** Nothing here decides who was right
 about anything — consistent with the PRD's own explicit framing that
 grade/quantity disputes are the warehouse operator's own appeals
-process, not a HarvestLock dispute. What this buys is only that a
+process, not a YieldVault dispute. What this buys is only that a
 contested situation can pause the state machine instead of letting some
 other deadline-triggered function (`settle`, `expire_remainder_window`,
 ...) run to a conclusion while it's being sorted out off-chain. See
-`HarvestLock-Contracts/HANDOFF.md`'s Deployment 10 for the contract-level
+`YieldVault-Contracts/HANDOFF.md`'s Deployment 10 for the contract-level
 detail, including a documented, deliberate limitation: freezing `status`
 doesn't pause any other deadline already ticking on the commitment.
 
@@ -413,16 +413,16 @@ Requires Node.js 20.19+ (or 22.12+) and PostgreSQL. To run a local
 PostgreSQL 16 instance with the credentials used by `.env.example`:
 
 ```sh
-docker run --name harvestlock-postgres \
-  -e POSTGRES_PASSWORD=harvestlock \
-  -e POSTGRES_DB=harvestlock \
+docker run --name yieldvault-postgres \
+  -e POSTGRES_PASSWORD=yieldvault \
+  -e POSTGRES_DB=yieldvault \
   -p 5432:5432 -d postgres:16
 ```
 
 Wait for PostgreSQL to accept connections before running the migration:
-`docker exec harvestlock-postgres pg_isready -U postgres -d harvestlock`.
+`docker exec yieldvault-postgres pg_isready -U postgres -d yieldvault`.
 The container's default user is `postgres`, matching the example
-`DATABASE_URL`. If you already have PostgreSQL, create the `harvestlock`
+`DATABASE_URL`. If you already have PostgreSQL, create the `yieldvault`
 database and set `DATABASE_URL` in `.env` to match your local credentials.
 
 From the repository root:
@@ -440,7 +440,7 @@ server can start without `ESCROW_WASM_HASH` and `DEPLOYER_SECRET_KEY`, but
 both are required by `POST /commitments/deploy`.
 
 `ESCROW_WASM_HASH` is the SHA-256 of the built escrow WASM — get it via
-`sha256sum` on `HarvestLock-Contracts/target/wasm32v1-none/release/harvestlock_escrow.wasm`,
+`sha256sum` on `YieldVault-Contracts/target/wasm32v1-none/release/yieldvault_escrow.wasm`,
 or cross-check against a deployed instance with
 `stellar contract fetch --id <CONTRACT_ID> --network testnet`.
 

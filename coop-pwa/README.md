@@ -1,6 +1,6 @@
 # coop-pwa
 
-HarvestLock's cooperative-facing dashboard. React + Vite + TypeScript.
+YieldVault's cooperative-facing dashboard. React + Vite + TypeScript.
 Look up a commitment by contract ID, or pick one from the cached list, see
 its status and advance-tranche claim windows straight from chain, and —
 if a connected wallet matches the commitment's cooperative — claim an open

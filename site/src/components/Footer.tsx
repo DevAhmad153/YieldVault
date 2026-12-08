@@ -6,7 +6,7 @@ export function Footer() {
       <div className="wrap footer-inner">
         <div className="footer-brand">
           <img src="/favicon.png" alt="" width={20} height={20} />
-          <span>HarvestLock</span>
+          <span>YieldVault</span>
           <span className="footer-org">
             part of{" "}
             <a href="https://github.com/Agrisettle" target="_blank" rel="noreferrer">
@@ -20,18 +20,18 @@ export function Footer() {
 
         <div className="footer-links">
           <a href="/roles.html">Roles &amp; responsibilities</a>
-          <a href="https://github.com/Agrisettle/HarvestLock" target="_blank" rel="noreferrer">
+          <a href="https://github.com/sworld007/YieldVault" target="_blank" rel="noreferrer">
             GitHub
           </a>
           <a
-            href="https://github.com/Agrisettle/HarvestLock/blob/main/docs/PRD.md"
+            href="https://github.com/sworld007/YieldVault/blob/main/docs/PRD.md"
             target="_blank"
             rel="noreferrer"
           >
             PRD
           </a>
           <a
-            href="https://github.com/Agrisettle/HarvestLock/blob/main/LICENSE"
+            href="https://github.com/sworld007/YieldVault/blob/main/LICENSE"
             target="_blank"
             rel="noreferrer"
           >

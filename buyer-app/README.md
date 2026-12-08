@@ -1,6 +1,6 @@
 # buyer-app
 
-HarvestLock's buyer/off-taker dashboard. React + Vite + TypeScript,
+YieldVault's buyer/off-taker dashboard. React + Vite + TypeScript,
 desktop-first — this user is at a desk on good connectivity, unlike the
 cooperative side. Same data as `coop-pwa`, framed around what a buyer
 actually wants to know: what's locked, what's still pending, and whether
@@ -87,7 +87,7 @@ API layer in `api/test/stellar.test.ts` against real testnet.
 
 **Two-phase funding fields + Roles & Responsibilities consent** (same
 file, added 2 Sept 2026, later same day, alongside the contract-side
-default/forfeiture work — see `HarvestLock-Contracts/HANDOFF.md`): the
+default/forfeiture work — see `YieldVault-Contracts/HANDOFF.md`): the
 form now also collects `remainderWindowSecs` (default 7 days) and
 `deliveryWindowSecs` (default 120 days), each validated client-side
 against the same bounds `server.ts` enforces, mirroring

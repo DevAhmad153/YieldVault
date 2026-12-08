@@ -1,4 +1,4 @@
-# HarvestLock — Execution Roadmap
+# YieldVault — Execution Roadmap
 
 This is the operational companion to PRD §10 (phase-level roadmap) and §17
 (implementation stack and build order). Where those sections say *what* and
@@ -26,7 +26,7 @@ Phase 0 Week 1 can start clean.
       this — it has to go through the web signup flow (plan selection).
       Go to `github.com/organizations/new`, choose the **Free** plan, name it
       `agrisettle` (confirmed available as of this writing). The product
-      itself stays named HarvestLock — the org is the broader umbrella
+      itself stays named YieldVault — the org is the broader umbrella
       (PRD Phase 3/4 already plans lending and insurance work beyond this
       one product). Takes about 2 minutes.
 - [ ] Once the org exists, create the repo under it and push this scaffold —
@@ -107,7 +107,7 @@ This does not wait on Track A's outcome (PRD §17.3) — it's needed whichever
 counterparty type you land on, and a deployed testnet contract is what
 reaches **Builder tier** for Instawards eligibility.
 
-**Live status lives in [`HarvestLock-Contracts/HANDOFF.md`](https://github.com/Agrisettle/HarvestLock-Contracts/blob/main/HANDOFF.md)
+**Live status lives in [`YieldVault-Contracts/HANDOFF.md`](https://github.com/sworld007/YieldVault-Contracts/blob/main/HANDOFF.md)
 — check that file for the current as-built state, not just these
 checkboxes.** They'll drift; HANDOFF.md is maintained to stay accurate.
 
@@ -169,7 +169,7 @@ checkboxes.** They'll drift; HANDOFF.md is maintained to stay accurate.
       refuses a *missing/stale* read outright, so this is a narrower
       remaining gap, not the FX-payout piece). Also genuinely blocking,
       found rather than assumed: Reflector's real testnet oracle doesn't
-      quote NGN at all yet. See `HarvestLock-Contracts/HANDOFF.md`'s
+      quote NGN at all yet. See `YieldVault-Contracts/HANDOFF.md`'s
       Deployment 9.
 - [x] **Week 6–7**: Assignability. **Done**, built 2 Sept 2026 as
       `reassign_buyer()` — buyer position transfer, recorded on chain
@@ -257,7 +257,7 @@ funding gate, not just an internal milestone — target them explicitly.
 - [x] Track B's escrow contract, deployed and exercised on testnet. **Done**
       — happy path only (no claimable-balance expiry, no allocation ledger,
       no real attestation-driven settlement yet; see
-      [`HarvestLock-Contracts/HANDOFF.md`](https://github.com/Agrisettle/HarvestLock-Contracts/blob/main/HANDOFF.md)
+      [`YieldVault-Contracts/HANDOFF.md`](https://github.com/sworld007/YieldVault-Contracts/blob/main/HANDOFF.md)
       for exactly what that means). Contract address in that file's
       "Verified on testnet" section — treat it as a validation artifact,
       redeploy fresh rather than building on top of that specific instance.
@@ -427,11 +427,11 @@ the unmet need by this point rather than trust and settlement.
 ## Once the org exists
 
 ```bash
-cd /path/to/HarvestLock
+cd /path/to/YieldVault
 git init
 git add -A
 git commit -m "chore: scaffold repo, seed roadmap and PRD pointer"
-gh repo create Agrisettle/HarvestLock --public --source=. --remote=origin --push
+gh repo create sworld007/YieldVault --public --source=. --remote=origin --push
 ```
 
 Replace `--public` with `--private` if you'd rather the repo not be visible

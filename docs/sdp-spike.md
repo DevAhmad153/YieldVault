@@ -42,7 +42,7 @@ Three containers, all from the upstream image `stellar/sdp-v2:latest`:
 |---|---|---|
 | `sdp-api` | `stellar/sdp-v2:latest` | server API `:8000`, admin API `:8003`, metrics `:8002` |
 | `sdp-tss` | `stellar/sdp-v2:latest` | transaction submission service (channel accounts, Soroban deploys, payments), metrics `:9002` |
-| `sdp-v2-database` | `postgres:14-alpine` | SDP-owned Postgres, db `e2e-sdp`, tenant schema `sdp_harvestlock-spike` |
+| `sdp-v2-database` | `postgres:14-alpine` | SDP-owned Postgres, db `e2e-sdp`, tenant schema `sdp_yieldvault-spike` |
 
 The compose file is derived from the upstream integration-test harness
 (`internal/integrationtests/docker/docker-compose-e2e-tests.yml`) with one
@@ -55,7 +55,7 @@ Configured and created:
 
 | Thing | Value |
 |---|---|
-| Tenant | `harvestlock-spike` (schema `sdp_harvestlock-spike`, org "HarvestLock Spike Org") |
+| Tenant | `yieldvault-spike` (schema `sdp_yieldvault-spike`, org "YieldVault Spike Org") |
 | Distribution account | `GCVSU4JCN73EPAIOXE4M52DG3XPZUU6FS4NTXMVVGSOJJ44EG46MJ3J4` (friendbot-funded) |
 | Channel account | `GCTYXFNPIISYYOOWJU7WN2T5R2EJWXB2URPAX2GLV6HDSCM4XCULKAA5` (auto-created and sponsored by the distribution account on TSS startup; pays transaction fees) |
 | SEP-10 signing key | `GD7V5DJFV2ZQ4O64Y5ZJIGMGREKKNAVBL3QKWNHMKVORMPXLI3NSEMQV` |
@@ -75,7 +75,7 @@ Every hash below can be pasted into
 
 ### Batch 1 — single classic payout
 
-Disbursement `HarvestLock SDP Spike`, contact type
+Disbursement `YieldVault SDP Spike`, contact type
 `PHONE_NUMBER_AND_WALLET_ADDRESS` (destination wallet address supplied in
 the CSV by the operator; no receiver self-registration needed).
 
@@ -106,7 +106,7 @@ the TSS, then pays the amount into the contract.
 | `member-004` | `+12025550194` | `CAHUCBZR2DLYKQPVMFUO7IMOSOHDKESZZ3YNEUWJ6BUUD27OCMA4B73T` | 0.12 XLM | `4f025687f80eee1deeb04cbf54a8cd71152fc439108b7fc0646eb886c613aa89` | `f4efb1279a9b42336539f587eca282db9a748effa58fb1d8793322f038938461` | 5252442 | 01:09:57 | 730720 |
 | `member-005` | `+12025550195` | `CC2GQJBXABZARRKPXSDG3XWKUDI3KYBIQPLSV3QY3FZKNMKX2FSNDUXV` | 0.08 XLM | `8059539df7da8bc6171a1e0908f681eee6976e95a9b900d2d529b4c283fe2687` | `bbc785172c15dbf93f3b20f6d66e6fcdd1488cf7e41d272ec644e5f6fe93812e` | 5252490 | 01:13:57 | 730906 |
 
-Disbursement `HarvestLock Phone Wallet Split` completed at 01:13:58 UTC;
+Disbursement `YieldVault Phone Wallet Split` completed at 01:13:58 UTC;
 both payments `SUCCESS`. The two payment fees are the Soroban resource
 fees for the contract invokes (~0.073 XLM each on testnet) — an order of
 magnitude above the 200-stroop classic payments, and worth knowing when
@@ -147,7 +147,7 @@ Two transaction-level details worth noting:
 - **Memo.** Classic payments carry memo `sdp-0121783acd70` — SDP derives
   it per tenant as `sdp-` + the first 12 hex chars of
   `SHA256(tenant BaseURL)` (here `http://localhost:8000`). It identifies
-  *the tenant*, not the payment, and is the easy way to find HarvestLock's
+  *the tenant*, not the payment, and is the easy way to find YieldVault's
   classic payouts on-chain. The smart-wallet contract invokes carry **no
   memo** — match those through the API's payment records instead.
 - **Events.** Every disbursement wrote outbox events
@@ -187,7 +187,7 @@ crash-tracker log). Recovery was an operator-level retry: reset the
 
 ## What application-side wiring would look like
 
-A thin SDP client module in the HarvestLock API (TypeScript, per PRD
+A thin SDP client module in the YieldVault API (TypeScript, per PRD
 §17.2), never browser-side:
 
 1. **Config** — SDP base URL, tenant name, and a dedicated operator
@@ -218,7 +218,7 @@ A thin SDP client module in the HarvestLock API (TypeScript, per PRD
 5. **Surfacing** — the warehouse-app's delivery detail and the
    cooperative PWA's member view are the natural places to show
    "paid, tx <hash>" per member. Nothing in SDP needs to change for any
-   of this — it is one more API client from HarvestLock's side.
+   of this — it is one more API client from YieldVault's side.
 
 ## What this doesn't cover
 

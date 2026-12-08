@@ -1,5 +1,5 @@
 -- The off-chain half of the PRD §4.8/§16.1 allocation ledger. The
--- contract (HarvestLock-Contracts, set_allocation/get_allocation) only
+-- contract (YieldVault-Contracts, set_allocation/get_allocation) only
 -- ever sees member_hash + share_bps -- a per-member salted hash, never a
 -- bare phone number. This table is the only place the salt and the real
 -- phone number ever meet, which is what makes the on-chain entry

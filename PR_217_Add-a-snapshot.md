@@ -51,7 +51,7 @@ The existing CSS-mapping test in the same file continues to assert border colour
 
 **Notes & follow-ups**
 
-- The authoritative enum lives in the contracts repo at `HarvestLock-Contracts/contracts/escrow/src/lib.rs` — this repo's test list mirrors the statuses used in the apps' `index.css` and project docs. If the contract adds or renames statuses, update the test and CSS in each app accordingly.
+- The authoritative enum lives in the contracts repo at `YieldVault-Contracts/contracts/escrow/src/lib.rs` — this repo's test list mirrors the statuses used in the apps' `index.css` and project docs. If the contract adds or renames statuses, update the test and CSS in each app accordingly.
 - CI should pick up this test automatically; ensure the package install step runs before tests in any CI job that exercises `buyer-app`.
 
 **Checklist**
